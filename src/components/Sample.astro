@@ -1,0 +1,104 @@
+---
+import { Image } from "astro:assets";
+import thumbNoImage from "../assets/sample05_noimage.jpg";
+const {
+    title,
+    description,
+    tags,
+    pageURL,
+    image = thumbNoImage,
+    imageAlt = `${title}のサムネイル`,
+} = Astro.props;
+---
+
+<style lang="scss">
+    .thumb {
+        border-radius: 8px;
+        @include mixin.cardStyle(true);
+        &__image {
+            display: block;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            img {
+                border-radius: 8px;
+                object-fit: cover;
+                width: 100%;
+                height: 100%;
+                display: block;
+                transition: opacity 0.3s;
+                &:hover {
+                    cursor: pointer;
+                    opacity: 0.7;
+                }
+            }
+        }
+        &__body {
+            display: grid;
+            padding: 10px 10px;
+            h3 {
+                font-size: 2rem;
+            }
+            p {
+                font-size: 1.2rem;
+                margin-top: 1rem;
+            }
+        }
+        &__link {
+            margin-top: 1rem;
+            &:hover {
+                text-decoration: none;
+            }
+        }
+        &__tags {
+            margin: 16px 0;
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+        &__tag {
+            color: #999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            a {
+                padding: 0.4rem 1rem;
+                width: 100%;
+                line-height: 1;
+                transition: 0.3s;
+                border-radius: 4px;
+            }
+            &[data-tag="astro"] > a {
+                @include mixin.tag(var.$color-astro);
+            }
+            &[data-tag="css"] > a {
+                @include mixin.tag(var.$color-css);
+            }
+            &[data-tag="js"] > a {
+                @include mixin.tag(var.$color-js);
+            }
+        }
+    }
+</style>
+
+<article class="thumb">
+    <a href={pageURL}>
+        <picture class="thumb__image">
+            <Image src={image} alt={imageAlt} />
+        </picture>
+    </a>
+    <div class="thumb__body">
+        <a href={pageURL} class="thumb__link">
+            <h3>{title}</h3>
+            <p>{description}</p>
+        </a>
+        <div class="thumb__tags">
+            {
+                tags.map((tag: string) => (
+                    <span class="thumb__tag" data-tag={tag}>
+                        <a href="">{tag}</a>
+                    </span>
+                ))
+            }
+        </div>
+    </div>
+</article>

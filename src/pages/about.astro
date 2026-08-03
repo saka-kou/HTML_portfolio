@@ -1,0 +1,212 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { Image } from "astro:assets";
+import topImage from "../assets/sample03_02.jpg";
+---
+
+<style lang="scss">
+    @use "sass:color";
+    $profile-color: #87f6d7;
+    $skill-title: color.adjust($profile-color, $lightness: -30%);
+    $sns-title: color.change($profile-color, $red: 0, $blue: 255, $green: 0);
+    $personal-title: color.adjust($profile-color, $hue: 180deg);
+    html {
+        font-size: 62.5%;
+    }
+    .title {
+        font-size: 2.4rem;
+        margin-bottom: 1rem;
+        padding-bottom: 0.4rem;
+    }
+    .mainVs {
+        position: relative;
+        picture {
+            margin: 0;
+            padding: 0;
+            .mainVs {
+                width: 100%;
+                height: 500px;
+                object-fit: cover;
+                border-radius: 4px;
+            }
+        }
+        .textSection {
+            color: #fff;
+            padding: 1rem;
+            position: absolute;
+            inset: 0;
+            // left: 0;
+            // top: 0;
+            // bottom: 0;
+            // right: 0;
+            .textWrap {
+                width: 100%;
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                h3 {
+                    font-size: 4rem;
+                    padding-bottom: 1rem;
+                    margin-bottom: 1rem;
+                    border-bottom: 2px solid #ececec;
+                    .ecc {
+                        color: $profile-color;
+                    }
+                }
+                p {
+                    max-width: 400px;
+                }
+            }
+        }
+    }
+    .profile {
+        margin: 2rem 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        .skillWrap {
+            flex-basis: 300px;
+            flex-grow: 1;
+            background-color: #fff;
+            padding: 1rem;
+            border-radius: 4px;
+            border: solid 2px #fff;
+            box-shadow: 0 0 8px #0003;
+            transition: 0.3s;
+            &:hover {
+                border: solid 2px $skill-title;
+            }
+            &:hover {
+                h3 {
+                    color: $skill-title;
+                }
+            }
+            h3 {
+                font-size: 1.8rem;
+                font-weight: 700;
+                height: 3rem;
+                margin-bottom: 0.8rem;
+                transition: 0.3s;
+            }
+            ul {
+                font-size: 1.6rem;
+                li {
+                    margin: 1rem 0;
+                }
+            }
+        }
+        .snsWrap {
+            flex-basis: 300px;
+            flex-grow: 1;
+            background-color: #fff;
+            padding: 1rem;
+            border-radius: 4px;
+            border: solid 2px #fff;
+            box-shadow: 0 0 8px #0003;
+            transition: 0.3s;
+            &:hover {
+                border: solid 2px $sns-title;
+            }
+            &:hover {
+                h3 {
+                    color: $sns-title;
+                }
+            }
+            h3 {
+                font-size: 1.8rem;
+                font-weight: 700;
+                height: 3rem;
+                margin-bottom: 0.8rem;
+                transition: 0.3s;
+            }
+            ul {
+                font-size: 1.6rem;
+                li {
+                    margin: 1rem 0;
+                }
+            }
+        }
+        .personalWrap {
+            flex-basis: 300px;
+            flex-grow: 1;
+            background-color: #fff;
+            padding: 1rem;
+            border-radius: 4px;
+            border: solid 2px #fff;
+            box-shadow: 0 0 8px #0003;
+            transition: 0.3s;
+            &:hover {
+                border: solid 2px $personal-title;
+            }
+            &:hover {
+                h3 {
+                    color: $personal-title;
+                }
+            }
+            h3 {
+                font-size: 1.8rem;
+                font-weight: 700;
+                height: 3rem;
+                margin-bottom: 0.8rem;
+                transition: 0.3s;
+            }
+            ul {
+                font-size: 1.6rem;
+                li {
+                    margin: 1rem 0;
+                }
+            }
+        }
+    }
+</style>
+
+<Layout>
+    <main>
+        <!-- <section> -->
+        <h2 class="title">About Page</h2>
+        <div class="mainVs">
+            <picture>
+                <Image src={topImage} alt="" class="mainVs" width={1600} />
+            </picture>
+            <section class="textSection">
+                <div class="textWrap">
+                    <h3>Hi there! I'm <span class="ecc">ECC太郎</span></h3>
+                    <p>
+                        大阪市在住のWebデザイナー。専門学校ではWebデザインを専攻し、卒業後は制作会社に勤務。UI/UX設計を中心に、さまざまな業種のWebサイトやアプリのデザインを手がけています。休日はカフェ巡りや美術館巡りが趣味。新しいツールやトレンドを取り入れながら、使いやすく美しいデザインを目指しています。
+                    </p>
+                </div>
+            </section>
+        </div>
+        <div class="profile">
+            <section class="skillWrap">
+                <h3>スキル</h3>
+                <ul>
+                    <li>Figma を用いたUI/UXデザイン</li>
+                    <li>アクセシビリティを考慮したデザイン設計</li>
+                    <li>
+                        ユーザーインタビュー・ペルソナ設計などのリサーチスキル
+                    </li>
+                </ul>
+            </section>
+            <section class="snsWrap">
+                <h3>SNS</h3>
+                <ul>
+                    <li><a href="">@X</a></li>
+                    <li><a href="">@instagram</a></li>
+                </ul>
+            </section>
+            <section class="personalWrap">
+                <h3>パーソナル</h3>
+                <ul>
+                    <li>2100.04 ECCコンピュータ高校入学</li>
+                    <li>2103.03 ECCコンピュータ高校卒業</li>
+                    <li>2103.04 ECCコンピュータ専門学校入学</li>
+                    <li>2107.03 ECCコンピュータ専門学校卒業予定</li>
+                </ul>
+            </section>
+        </div>
+        <!-- </section> -->
+    </main>
+</Layout>

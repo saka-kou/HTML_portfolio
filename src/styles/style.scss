@@ -1,0 +1,72 @@
+html {
+    font-size: 62.5%;
+    height: 100%;
+}
+
+body {
+    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    overflow-y: scroll;
+}
+
+ul {
+    list-style: none;
+}
+
+.wrap {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 24px;
+}
+
+// 続きに記載
+main {
+    padding: 24px;
+
+    .title {
+        font-size: 1.8rem;
+    }
+}
+
+.section {
+    margin-bottom: 2.4rem;
+
+    &-heading {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        justify-content: space-between;
+
+        &__main {
+            h2 {
+                margin-bottom: 0.8rem;
+            }
+
+            p {
+                font-size: 1.2rem;
+            }
+        }
+
+        &__aside {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            align-items: center;
+        }
+    }
+}
+
+// all pages links
+a:link,
+a:visited {
+    color: #333;
+    text-decoration: none;
+    transition: 0.3s;
+    line-height: 1.8;
+}
+
+a:hover {
+    color: #999;
+    text-decoration: underline;
+    text-decoration-color: #BBB;
+    text-underline-offset: 6px;
+}

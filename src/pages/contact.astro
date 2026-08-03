@@ -1,0 +1,208 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<script is:inline>
+    const inputEmail = document.querySelector("name-input#");
+    const inputName = document.querySelector("#email-input");
+    console.log("あああ");
+</script>
+<style lang="scss">
+    @use "sass:color";
+    %input-base {
+        border: solid 1px #aaa;
+        border-radius: 8px;
+        padding: 0.8rem;
+        font-size: 1.6rem;
+        width: 100%;
+    }
+    %message-base {
+        border: solid 1px #aaa;
+        padding: 0.4rem;
+        letter-spacing: 0.1rem;
+        font-size: 1.2rem;
+    }
+    %btn-base {
+        background-color: #aaa;
+        color: #fff;
+        font-size: 1.4rem;
+        padding: 1rem;
+        border-radius: 4px;
+        width: 240px;
+        &:hover {
+            background-color: #bbb;
+        }
+    }
+    html {
+        font-size: 62.5%;
+    }
+    .contact-title {
+        font-size: 1.2rem;
+        margin-top: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        h2 {
+            margin-bottom: 8px;
+        }
+    }
+    .contact-wrap {
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        max-width: 1000px;
+        margin: 20px auto;
+    }
+    .inputWrap {
+        display: flex;
+        align-items: center;
+        padding: 2rem;
+        .label {
+            font-size: clamp(1.4rem, 1vw + 1rem, 1.8rem);
+            width: 240px;
+            flex-shrink: 0;
+            flex-wrap: nowrap;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            .required {
+                @extend %message-base;
+                color: var.$input-error-color;
+                border: solid 1px var.$input-error-color;
+            }
+            .error {
+                @extend %message-base;
+                background-color: var.$input-error-color;
+                color: #fff;
+            }
+        }
+        .contact-input {
+            @extend %input-base;
+        }
+        #content {
+            @extend %input-base;
+            height: 240px;
+        }
+    }
+    .msgBox {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        color: #b53939;
+        .text {
+            position: absolute;
+            bottom: -2rem;
+            left: 0;
+        }
+    }
+    .btn-area {
+        margin-top: 40px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 24px;
+        .updateBtn {
+            @extend %btn-base;
+        }
+        .submitBtn {
+            @extend %btn-base;
+            transition: 0.3s;
+            background-color: var.$main-color;
+            &:hover {
+                background-color: color.adjust(
+                    var.$main-color,
+                    $lightness: -20%
+                );
+            }
+        }
+    }
+    // @include mixin.responsive;
+    // @media screen and (max-width: var.$lg) {
+    //     @include mixin.responsiveLg;
+    // }
+    // @media screen and (max-width: var.$md) {
+    //     @include mixin.responsiveMd;
+    // }
+    // @media screen and (max-width: var.$sp) {
+    //     @include mixin.responsiveSp;
+    // }
+
+    // @media screen and (max-width: var.$lg) {
+    //     .inputWrap {
+    //         // background-color: tomato;
+    //         display: flex;
+    //         align-items: center;
+    //     }
+    // }
+    // @media screen and (max-width: var.$md) {
+    //     .inputWrap {
+    //         display: flex;
+    //         flex-direction: column;
+    //         align-items: flex-start;
+    //         .label {
+    //             margin-bottom: 10px;
+    //         }
+    //     }
+    // }
+    // @media screen and (max-width: var.$sp) {
+    //     .inputWrap {
+    //         display: flex;
+    //         flex-direction: column;
+    //         align-items: flex-start;
+    //         .label {
+    //             margin-bottom: 10px;
+    //         }
+    //     }
+    //     .btn-area {
+    //         display: flex;
+    //         flex-direction: column;
+    //     }
+    // }
+</style>
+<Layout>
+    <div class="contact-title">
+        <h2>Contact</h2>
+        <p>お問い合わせは下記フォームにて送信ください</p>
+    </div>
+    <form action="post">
+        <div class="contact-wrap">
+            <div class="inputWrap">
+                <label class="label" for="name">
+                    お名前
+                    <span class="required">必須</span>
+                </label>
+                <input
+                    type="text"
+                    name="name"
+                    class="contact-input"
+                    id="name-input"
+                />
+            </div>
+            <div class="inputWrap">
+                <label class="label" for="email">
+                    メールアドレス
+                    <span class="error">入力エラー</span>
+                </label>
+                <div class="msgBox">
+                    <input
+                        type="text"
+                        name="email"
+                        class="contact-input"
+                        id="email-input"
+                    />
+                    <p class="text">メールアドレスが正しくありません</p>
+                </div>
+            </div>
+            <div class="inputWrap">
+                <label class="label" for="content">内容 </label>
+                <textarea name="content" id="content"></textarea>
+            </div>
+            <div class="btn-area">
+                <input type="button" value="訂正" class="updateBtn" />
+                <input type="submit" value="確定" class="submitBtn" />
+            </div>
+        </div>
+    </form>
+</Layout>

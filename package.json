@@ -1,5 +1,5 @@
 {
-  "name": "ossified-osiris",
+  "name": "html-astro",
   "type": "module",
   "version": "0.0.1",
   "engines": {
@@ -12,6 +12,11 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.1.6"
+    "astro": "^6.1.7",
+    "ress": "^5.0.2"
+  },
+  "devDependencies": {
+    "less": "^4.6.4",
+    "sass-embedded": "^1.99.0"
   }
 }

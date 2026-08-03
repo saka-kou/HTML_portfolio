@@ -1,0 +1,22 @@
+---
+import Sample from "./Sample.astro";
+const { samples } = Astro.props;
+---
+
+<style lang="scss">
+    body {
+        padding: 10px 20px;
+    }
+</style>
+{
+    samples.map((sample) => (
+        <Sample
+            title={sample.title}
+            description={sample.description}
+            tags={sample.tags}
+            pageURL={sample.pageURL}
+            image={sample.image}
+            imageAlt={sample.imageAlt}
+        />
+    ))
+}

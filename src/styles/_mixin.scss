@@ -1,0 +1,116 @@
+@mixin flex($gap: 1rem, $direction: row) {
+    display: flex;
+    flex-direction: $direction;
+    gap: $gap;
+}
+
+@mixin lineNum($line) {
+    &:nth-child(#{$line}) {
+        @content;
+    }
+}
+
+@mixin tag($tagColor) {
+    color: $tagColor;
+    border: solid 1px $tagColor;
+
+    &:hover {
+        color: #fff;
+        text-decoration: none;
+        background-color: $tagColor;
+    }
+}
+
+@mixin cardStyle($shadow: false) {
+    @if $shadow {
+        box-shadow: 1px 1px 6px #d9d9d9;
+    }
+}
+
+// @mixin responsive {
+//     @media screen and (max-width: var.$sp) {
+//         .inputWrap {
+//             display: flex;
+//             align-items: center;
+//         }
+//     }
+
+//     @media screen and (max-width: var.$md) {
+//         .inputWrap {
+//             display: flex;
+//             flex-direction: column;
+//             align-items: flex-start;
+
+//             .label {
+//                 margin-bottom: 10px;
+//             }
+//         }
+//     }
+
+//     @media screen and (max-width: var.$lg) {
+//         .inputWrap {
+//             display: flex;
+//             flex-direction: column;
+//             align-items: flex-start;
+
+//             .label {
+//                 margin-bottom: 10px;
+//             }
+//         }
+
+//         .btn-area {
+//             display: flex;
+//             flex-direction: column;
+//         }
+//     }
+// }
+
+@mixin responsiveLg {
+    .inputWrap {
+        display: flex;
+        align-items: center;
+    }
+}
+
+@mixin responsiveMd() {
+    .inputWrap {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+
+        .label {
+            margin-bottom: 10px;
+        }
+    }
+}
+
+@mixin responsiveSp() {
+    .inputWrap {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+
+        .label {
+            margin-bottom: 10px;
+        }
+    }
+
+    .btn-area {
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+// sample filter button mixin
+@mixin filterBtn($color: #444) {
+    padding: 0.4rem 0.8rem;
+    border: solid 1px $color;
+    border-radius: 4px;
+    transition: 0.3s;
+
+    &:hover {
+        color: #FFF;
+        text-decoration: none;
+        background-color: $color;
+    }
+}
